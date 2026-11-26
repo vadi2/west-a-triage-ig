@@ -141,6 +141,7 @@
 .cv .mm-tog text { fill: var(--muted); font: 600 12px var(--font); }
 .cv .mm-edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
 .cv .mm-detail { margin-top: 12px; border: 1px solid var(--line); padding: 12px 14px; min-height: 64px; display: grid; gap: 6px; }
+.cv .mm-detail[hidden] { display: none; }
 .cv .mm-detail .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
 .cv .mm-detail p { margin: 0; max-width: 80ch; }
 .cv .mm-detail .muted { color: var(--muted); }
