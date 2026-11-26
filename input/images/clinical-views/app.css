@@ -57,6 +57,12 @@
 .cv .views button { border: 1px solid transparent; border-bottom: none; background: transparent; padding: 6px 14px; border-radius: 4px 4px 0 0; cursor: pointer; color: var(--bar-ink); white-space: nowrap; }
 .cv .views button[aria-selected="true"] { background: var(--panel); border-color: var(--line); font-weight: 600; margin-bottom: -1px; }
 .cv .views .all { margin-left: auto; align-self: center; padding: 0 4px 6px; font-size: 13px; }
+.cv .views .scope { margin-left: auto; align-self: center; display: inline-flex; padding-bottom: 6px; }
+.cv .views .scope + .all { margin-left: 12px; }
+.cv .views .scope button { border: 1px solid var(--line); background: var(--panel); padding: 2px 10px; border-radius: 0; font-size: 12px; color: var(--ink); }
+.cv .views .scope button:first-child { border-radius: 3px 0 0 3px; }
+.cv .views .scope button:last-child { border-radius: 0 3px 3px 0; border-left: none; }
+.cv .views .scope button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .cv .pane { padding: 18px; min-width: 0; }
 .cv .ti { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 18px; border-radius: 3px; font: 600 11px/1 var(--font-cond); flex: none; border: 1px solid currentColor; }
 .cv .ti.text { color: var(--t-text); }
