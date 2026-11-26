@@ -125,6 +125,8 @@
 .cv .mm-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
 .cv .mm-box { border: 1px solid var(--line); background: var(--panel); overflow: auto; height: 720px; max-height: 75vh; position: relative; }
 .cv .mm-box svg { display: block; }
+.cv .mm-box.pan { cursor: grab; }
+.cv .mm-box.panning, .cv .mm-box.panning .mm-node { cursor: grabbing; user-select: none; }
 .cv .mm-node { cursor: pointer; }
 .cv .mm-node rect.box { fill: var(--panel); stroke: var(--line); }
 .cv .mm-node.group rect.box { fill: var(--bar); stroke: var(--line); }

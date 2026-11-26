@@ -213,6 +213,23 @@ function renderMindmap(pane, m) {
   pane.querySelector('#mm-exp').onclick = () => { walk(tree(m), n => { delete mmCollapsed[n.uid]; }); draw(); };
   pane.querySelector('#mm-col').onclick = () => { tree(m).children.forEach(c => { if (c.children) mmCollapsed[c.uid] = true; }); draw(); };
   const box = pane.querySelector('#mm-box');
+  let drag = null, dragged = false;
+  box.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || e.button !== 0 || !box.classList.contains('pan') || e.target.closest('[data-tog]')) return;
+    drag = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; dragged = false;
+  });
+  box.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 4) return;
+    if (!dragged) { dragged = true; box.setPointerCapture(e.pointerId); box.classList.add('panning'); }
+    box.scrollLeft = drag.l - dx; box.scrollTop = drag.t - dy;
+  });
+  const stop = () => { drag = null; box.classList.remove('panning'); };
+  box.addEventListener('pointerup', stop);
+  box.addEventListener('pointercancel', stop);
+  ['dragstart', 'selectstart'].forEach(t => box.addEventListener(t, e => { if (drag) e.preventDefault(); }));
+  box.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true);
   mmZoom = mmZoomBy[zk] ?? 1;
   const size = draw();
   if (mmZoomBy[zk] === undefined) zoomTo(Math.min(1, (box.clientWidth - 4) / size.W, (box.clientHeight - 4) / size.Ht));
@@ -320,6 +337,7 @@ function drawMindmap(box, m, detail) {
     if (g) { mmSel = g.dataset.uid; svg.querySelector('.mm-node.sel')?.classList.remove('sel'); g.classList.add('sel'); showDetail(detail, findNode(m, mmSel)); }
   };
   svg.addEventListener('click', act);
+  box.classList.toggle('pan', box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1);
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
   return { W, Ht };
 }
