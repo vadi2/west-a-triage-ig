@@ -312,7 +312,7 @@ jobs:
           PY
 
       - name: Regenerate the clinical views
-        run: python3 scripts/clinical-views/generate.py --output-dir output --config scripts/clinical-views/views.json --ig input/images/clinical-views
+        run: python3 scripts/clinical-views/generate.py --output-dir output --config scripts/clinical-views/views.json --ig input/images/clinical-views --page
 
       - name: Commit the changed views
         run: |
