@@ -271,7 +271,7 @@ jobs:
             .github/tests/invalid/
           retention-days: 14
 
-  # The clinical views (scripts/clinical-views) are generated from the built IG and
+  # The clinical views (https://github.com/vadi2/fhir-clinical-views) are generated from the built IG and
   # committed, since build.fhir.org builds from the repository. On main, regenerate them
   # from this build and commit them when they changed. A push made with the workflow
   # token starts no new workflow run.
@@ -284,6 +284,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+
+      - name: Check out the clinical views generator
+        uses: actions/checkout@v5
+        with:
+          repository: vadi2/fhir-clinical-views
+          ref: e13133520ada02a0d5234cb4b6527c2f211c0b77
+          path: .clinical-views
 
       - name: Download built IG
         uses: actions/download-artifact@v5
@@ -312,7 +319,7 @@ jobs:
           PY
 
       - name: Regenerate the clinical views
-        run: python3 scripts/clinical-views/generate.py --output-dir output --config scripts/clinical-views/views.json --ig input/images/clinical-views --page
+        run: python3 .clinical-views/generate.py --output-dir output --config clinical-views.json --ig input/images/clinical-views --page
 
       - name: Commit the changed views
         run: |
