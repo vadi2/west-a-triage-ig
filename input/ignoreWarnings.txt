@@ -1,4 +1,1 @@
 == Suppressed Messages ==
-
-# The #current base template sets the IG parameter path-image-source, which the tools package 1.3.0 does not define yet (https://github.com/HL7/ig-template-base2/issues/59)
-%'path-image-source'%

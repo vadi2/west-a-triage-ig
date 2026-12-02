@@ -12,6 +12,8 @@ dependencies:
   hl7.fhir.uv.crmi: 2.0.0
   # Structured Data Capture: the Questionnaire and its template-based extraction
   hl7.fhir.uv.sdc: 4.0.0
+  # The base template sets path-image-source, which the publisher's built-in tools 1.3.0 lacks
+  hl7.fhir.uv.tools.r4: 1.3.1
   hl7se.fhir.base: 1.1.0
   se.vgregion.fhir.base: 1.0.0
 copyrightYear: 2026+
