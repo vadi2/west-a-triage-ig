@@ -289,7 +289,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: vadi2/fhir-clinical-views
-          ref: ffe63af8a5e517c455a0762b0c698a2fd0f606bc
+          ref: a6d377a5d98076e190904c3e601f8af0ec211489
           path: .clinical-views
 
       - name: Download built IG
