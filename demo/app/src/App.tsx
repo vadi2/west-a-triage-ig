@@ -130,6 +130,10 @@ export default function App() {
           <ReportScreen patientId={route.patientId} encounterId={route.encounterId} go={go} />
         )}
       </main>
+      <footer className="credit">
+        Built by Vadim Peretokin, Peretokin Consulting AB. For FHIR consultancy, implementation guides and AI training, write
+        to <a href="mailto:fhir@vadimperetok.in">fhir@vadimperetok.in</a>.
+      </footer>
     </div>
   );
 }

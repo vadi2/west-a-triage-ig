@@ -378,6 +378,18 @@ main:focus {
   outline: none;
 }
 
+.credit {
+  margin: 0 24px;
+  padding: 14px 0 28px;
+  border-top: 1px solid var(--ink-a25);
+  font-size: 14px;
+}
+.credit a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 /* ---------------------------------------------------------------- patients */
 
 .patients {
@@ -1138,6 +1150,9 @@ label.prio-cell:hover:not(.is-closed):not(.is-selected) {
   }
   main {
     padding: 16px 16px 48px;
+  }
+  .credit {
+    margin: 0 16px;
   }
   .queue-row {
     grid-template-columns: 10px minmax(0, 1fr);
