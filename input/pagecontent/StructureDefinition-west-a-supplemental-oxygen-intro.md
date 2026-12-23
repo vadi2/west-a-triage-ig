@@ -12,7 +12,9 @@ A status, the therapy category, the SNOMED CT code `427081008`, the patient, the
 
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-supplemental-oxygen" %}{% else %}
 {% include clinical-view-west-a-supplemental-oxygen.html %}
+{% endif %}
 
 ### Building the JSON
 

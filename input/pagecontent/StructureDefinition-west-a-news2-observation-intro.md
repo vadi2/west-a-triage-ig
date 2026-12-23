@@ -22,7 +22,9 @@ A status (`final`, or `preliminary` for a provisional NEWS2), the survey categor
 
 When all seven parameter scores are sent, the total must be their sum. A `final`, `amended` or `corrected` NEWS2 sends all seven parameter scores or none; one that misses a parameter is `preliminary`, and its total is the sum of the scores it sends.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-news2-observation" %}{% else %}
 {% include clinical-view-west-a-news2-observation.html %}
+{% endif %}
 
 ### Building the JSON, step by step
 

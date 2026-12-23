@@ -13,7 +13,9 @@ A status, the vital-signs category, the LOINC code `8310-5` that the core profil
 - the SNOMED CT code `386725007` *kroppstemperatur*, as a second coding next to the LOINC code;
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-body-temperature" %}{% else %}
 {% include clinical-view-west-a-body-temperature.html %}
+{% endif %}
 
 ### Building the JSON
 

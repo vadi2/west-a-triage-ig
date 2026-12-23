@@ -13,7 +13,9 @@ A status, the vital-signs category, the LOINC code `85354-9` that the core profi
 - the SNOMED CT code `75367002` *blodtryck*, as a second coding next to the LOINC code;
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-blood-pressure" %}{% else %}
 {% include clinical-view-west-a-blood-pressure.html %}
+{% endif %}
 
 ### Building the JSON
 

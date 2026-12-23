@@ -25,7 +25,9 @@ GET [base]/Patient?identifier=http://electronichealth.se/identifier/samordningsn
 GET [base]/Patient?identifier=https://fhir.vgregion.se/NamingSystem/LRID|19700101M081
 ```
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-patient" %}{% else %}
 {% include clinical-view-west-a-patient.html %}
+{% endif %}
 
 ### Building the JSON, step by step
 

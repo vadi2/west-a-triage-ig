@@ -13,7 +13,9 @@ A status, the vital-signs category, the LOINC code `8867-4` that the core profil
 - the SNOMED CT code `364075005` *hjärtfrekvens*, as a second coding next to the LOINC code;
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-heart-rate" %}{% else %}
 {% include clinical-view-west-a-heart-rate.html %}
+{% endif %}
 
 ### Building the JSON
 

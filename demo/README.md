@@ -129,6 +129,7 @@ deploys:
 |---|---|
 | <https://vadimperetok.in/west-a-triage-ig/> | `demo/pages/index.html`: links to the guide, the demo and the source |
 | <https://vadimperetok.in/west-a-triage-ig/demo/> | The app |
+| <https://vadimperetok.in/west-a-triage-ig/clinical-views.html> | The clinical views, which the guide's pages link to on build.fhir.org |
 | any other path | `demo/pages/404.html`: a canonical URL such as `/StructureDefinition/west-a-patient` goes to its page in the current build, anything else to the guide's home page |
 
 vadimperetok.in is the custom domain of the owner's GitHub Pages user site, so the guide's

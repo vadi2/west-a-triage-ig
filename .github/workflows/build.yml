@@ -321,6 +321,20 @@ jobs:
       - name: Regenerate the clinical views
         run: python3 .clinical-views/generate.py --output-dir output --config clinical-views.json --ig input/images/clinical-views --page
 
+      # build.fhir.org doesn't let a guide's pages load the guide's own scripts, so there the pages link to
+      # this page, which the "Publish demo" workflow puts on GitHub Pages
+      - name: Generate the clinical views page for GitHub Pages
+        run: |
+          jq '.igUrl = "https://build.fhir.org/ig/vadi2/west-a-triage-ig/en/"' clinical-views.json > site-views.json
+          python3 .clinical-views/generate.py --output-dir output --config site-views.json -o clinical-views-site/clinical-views.html
+
+      - name: Upload the clinical views page
+        uses: actions/upload-artifact@v5
+        with:
+          name: clinical-views-site
+          path: clinical-views-site/
+          retention-days: 14
+
       - name: Commit the changed views
         run: |
           git add input/images/clinical-views input/includes input/pagecontent

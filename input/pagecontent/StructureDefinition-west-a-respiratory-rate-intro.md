@@ -13,7 +13,9 @@ A status, the vital-signs category, the LOINC code `9279-1` that the core profil
 - the SNOMED CT code `86290005` *andningsfrekvens*, as a second coding next to the LOINC code;
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-respiratory-rate" %}{% else %}
 {% include clinical-view-west-a-respiratory-rate.html %}
+{% endif %}
 
 ### Building the JSON
 

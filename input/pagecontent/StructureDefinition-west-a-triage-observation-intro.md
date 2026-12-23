@@ -15,7 +15,9 @@ A status, the survey category, the SNOMED CT code for triage (`425705009` *triag
 - the triage criteria found, one `criterion` component each: a warning symptom, a need, or *Inga varningssymtom* (no warning symptoms);
 - the observations the priority is based on, such as NEWS2.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-triage-observation" %}{% else %}
 {% include clinical-view-west-a-triage-observation.html %}
+{% endif %}
 
 ### Building the JSON, step by step
 

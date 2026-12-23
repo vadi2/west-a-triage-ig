@@ -2,7 +2,7 @@ name: Publish demo
 
 # Publishes the triage demo (demo/app) as a static site on GitHub Pages, at
 # https://vadimperetok.in/west-a-triage-ig/demo/, with a landing page at the site root
-# (demo/pages). It runs after each successful "Build IG" on main, on that run's ig-output
+# (demo/pages), and the clinical views at https://vadimperetok.in/west-a-triage-ig/clinical-views.html. It runs after each successful "Build IG" on main, on that run's ig-output
 # artifact, so the demo carries the CQL, PlanDefinitions and terminology of that build.
 # Run it by hand to publish the latest successful build of main again.
 #
@@ -66,6 +66,14 @@ jobs:
           github-token: ${{ github.token }}
           path: ig-output
 
+      - name: Download the clinical views page
+        uses: actions/download-artifact@v5
+        with:
+          name: clinical-views-site
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+          path: clinical-views-site
+
       - uses: actions/setup-node@v5
         with:
           node-version: "20"
@@ -102,6 +110,7 @@ jobs:
           mkdir -p site
           cp demo/pages/index.html demo/pages/404.html site/
           cp -r demo/app/dist site/demo
+          cp -r clinical-views-site/. site/
           du -sh site site/demo
 
       - uses: actions/configure-pages@v5

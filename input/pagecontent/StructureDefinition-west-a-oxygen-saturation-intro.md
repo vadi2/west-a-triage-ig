@@ -13,7 +13,9 @@ A status, the vital-signs category, the LOINC code `2708-6` that the core profil
 - the SNOMED CT code `431314004` *perifer syremättnad*, as a second coding next to the LOINC code;
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-oxygen-saturation" %}{% else %}
 {% include clinical-view-west-a-oxygen-saturation.html %}
+{% endif %}
 
 ### Building the JSON
 

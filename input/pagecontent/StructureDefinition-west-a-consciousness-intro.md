@@ -21,7 +21,9 @@ A status, the exam category, the SNOMED CT code `1104441000000107` for the ACVPU
 
 - the encounter and the performer.
 
+{% if site.data.fhir.csp %}{% include west-a-clinical-view-link.html id="west-a-consciousness" %}{% else %}
 {% include clinical-view-west-a-consciousness.html %}
+{% endif %}
 
 ### Building the JSON
 
